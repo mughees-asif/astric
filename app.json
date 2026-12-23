@@ -4,7 +4,7 @@
     "description": "Growing communities, connecting businesses",
     "slug": "astric",
     "privacy": "unlisted",
-    "sdkVersion": "36.0.0",
+    "sdkVersion": "48.0.0",
     "platforms": [
       "ios",
       "android"
