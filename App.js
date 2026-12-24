@@ -13,7 +13,6 @@
 
 import React from 'react';
 import { Platform, StatusBar, Image } from 'react-native';
-import { AppLoading } from 'expo';
 import { Asset } from 'expo-asset';
 import { Block, GalioProvider } from 'galio-framework';
 
@@ -52,15 +51,16 @@ export default class App extends React.Component {
     isLoadingComplete: false,
   };
 
+  componentDidMount() {
+    if (this.props.skipLoadingScreen) return;
+    this._loadResourcesAsync()
+      .catch(this._handleLoadingError)
+      .then(this._handleFinishLoading);
+  }
+
   render() {
     if (!this.state.isLoadingComplete && !this.props.skipLoadingScreen) {
-      return (
-        <AppLoading
-          startAsync={this._loadResourcesAsync}
-          onError={this._handleLoadingError}
-          onFinish={this._handleFinishLoading}
-        />
-      );
+      return null;
     } else {
       return (
         <NavigationContainer>
